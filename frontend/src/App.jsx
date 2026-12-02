@@ -5,6 +5,8 @@ import {
     Route
 } from 'react-router-dom';
 
+import VeiculosPage from './pages/VeiculosPage';
+import PetsPage from './pages/PetsPage';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import RotaProtegida from './components/RotaProtegida';
@@ -81,6 +83,7 @@ function App() {
 
                     {/* Visitantes (morador pré-autoriza; síndico opera a portaria) */}
                     <Route path="/visitantes" element={<RotaProtegida><VisitantesPage /></RotaProtegida>} />
+                    
                     {/* Manutenção no condomínio */}
                     <Route path="/manutencao" element={<RotaProtegida><ManutencaoPage /></RotaProtegida>} />
 
@@ -103,6 +106,12 @@ function App() {
 
                     {/* Atribuir e Desassociar Gerenciamento (Admin) */}
                     <Route path="/gerenciamento" element={<RotaProtegida perfis={['ADMIN']}><GerenciamentoPage /></RotaProtegida>} />
+                    
+                    {/* Meus Pets */}
+                    <Route path="/meus-pets" element={<RotaProtegida><PetsPage /></RotaProtegida>} />
+
+                    {/* Meus Veículos (Protegido e unificado) */}
+                    <Route path="/meus-veiculos" element={<RotaProtegida><VeiculosPage /></RotaProtegida>} />
                 </Routes>
             </main>
             <Footer />

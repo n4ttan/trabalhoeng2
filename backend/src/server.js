@@ -1,3 +1,4 @@
+const petController = require('./controllers/petController');
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -12,7 +13,7 @@ const condominioController = require('./controllers/condominioController');
 const authController = require('./controllers/authController');
 const notificacaoController = require('./controllers/notificacaoController');
 const reuniaoController = require('./controllers/reuniaoController');
-const reservaController = require('./controllers/reservaController'); // Importado para KAN-14
+const reservaController = require('./controllers/reservaController'); 
 const reservaSalaoController = require('./controllers/reservaSalaoController');
 const boletoController = require('./controllers/boletoController');
 const ocorrenciaController = require('./controllers/ocorrenciaController');
@@ -20,6 +21,10 @@ const relatorioController = require('./controllers/relatorioController');
 const multaController = require('./controllers/multaController');
 const visitanteController = require('./controllers/visitanteController');
 const manutencaoController = require('./controllers/manutencaoController');
+
+// IMPORTAÇÃO DAS ROTAS DE VEÍCULOS (Declarada apenas uma vez)
+const veiculoRoutes = require('./routes/veiculoRoutes');
+
 const {
     verificarToken,
     verificarSindico,
@@ -77,6 +82,10 @@ io.on('connection', (socket) => {
 // Permite que o frontend consuma a API e decodifica requisições em JSON.
 app.use(cors());
 app.use(express.json());
+
+// ======================== ROTAS EXTERNAS (VEÍCULOS) ========================
+app.use('/api/veiculos', veiculoRoutes);
+app.use('/veiculos', veiculoRoutes);
 
 // Autenticação
 app.post(
@@ -578,6 +587,11 @@ app.get(
     verificarCondominioSindico,
     relatorioController.obter
 );
+
+// Rotas de Pets
+app.post('/pets', verificarToken, petController.cadastrar.bind(petController));
+app.get('/pets', verificarToken, petController.listar.bind(petController));
+app.delete('/pets/:id', verificarToken, petController.deletar.bind(petController));
 
 // Inicia o servidor na porta 3000 se executado diretamente.
 if (require.main === module) {

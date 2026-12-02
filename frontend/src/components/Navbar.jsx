@@ -364,6 +364,25 @@ export default function Navbar() {
               <span className="item-icon">👤</span>
               <span>Meu Perfil</span>
             </button>
+
+            <button 
+              type="button"
+              className={`sidebar-item ${isRotaAtiva('/meus-pets') ? 'ativo' : ''}`}
+              onClick={() => handleNavegar('/meus-pets')}
+            >
+              <span className="item-icon">🐾</span>
+              <span>Meus Pets</span>
+            </button>
+
+            {/* VEÍCULOS ADICIONADO AQUI */}
+            <button 
+              type="button"
+              className={`sidebar-item ${isRotaAtiva('/meus-veiculos') ? 'ativo' : ''}`}
+              onClick={() => handleNavegar('/meus-veiculos')}
+            >
+              <span className="item-icon">🚗</span>
+              <span>Meus Veículos</span>
+            </button>
           </div>
 
           {/* Seção Áreas Comuns & Eventos */}
