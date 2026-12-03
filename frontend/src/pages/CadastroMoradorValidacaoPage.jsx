@@ -22,6 +22,7 @@ function CadastroMoradorValidacaoPage() {
     const [erro, setErro] = useState('');
     const [mensagem, setMensagem] = useState('');
     const [carregando, setCarregando] = useState(false);
+    const [veioDoAtalho, setVeioDoAtalho] = useState(false);
 
     // true depois de 5 tentativas incorretas; só um novo código libera a validação.
     const [bloqueado, setBloqueado] = useState(false);
@@ -53,6 +54,14 @@ function CadastroMoradorValidacaoPage() {
     function limparMensagens() {
         setErro('');
         setMensagem('');
+    }
+
+    function abrirValidacaoDireta() {
+        limparMensagens();
+        setCodigo('');
+        setBloqueado(false);
+        setVeioDoAtalho(true);
+        setEtapa('validacao');
     }
 
     async function handleCadastro(event) {
@@ -97,6 +106,7 @@ function CadastroMoradorValidacaoPage() {
             );
 
             setBloqueado(false);
+            setVeioDoAtalho(false);
             setEspera(60);
             setEtapa('validacao');
         } catch (error) {
@@ -118,6 +128,11 @@ function CadastroMoradorValidacaoPage() {
         event.preventDefault();
 
         limparMensagens();
+
+        if (!form.email.trim()) {
+            setErro('Informe o e-mail cadastrado.');
+            return;
+        }
 
         if (codigo.length !== 6) {
             setErro('Informe o código de 6 dígitos.');
@@ -156,6 +171,11 @@ function CadastroMoradorValidacaoPage() {
     async function handleReenviar() {
         limparMensagens();
 
+        if (!form.email.trim()) {
+            setErro('Informe o e-mail cadastrado para reenviar o código.');
+            return;
+        }
+
         try {
             setCarregando(true);
 
@@ -179,6 +199,7 @@ function CadastroMoradorValidacaoPage() {
         setEtapa('cadastro');
         setCodigo('');
         setBloqueado(false);
+        setVeioDoAtalho(false);
         setEspera(0);
         limparMensagens();
     }
@@ -303,6 +324,14 @@ function CadastroMoradorValidacaoPage() {
                                     : 'Cadastrar morador'}
                             </button>
 
+                            <button
+                                className="botao-secundario"
+                                type="button"
+                                onClick={abrirValidacaoDireta}
+                            >
+                                Já tenho um código
+                            </button>
+
                             <p className="aviso-formulario">
                                 Após o cadastro, você deverá validar
                                 seu e-mail antes da aprovação do síndico.
@@ -322,15 +351,28 @@ function CadastroMoradorValidacaoPage() {
                                 Validação de e-mail
                             </span>
 
-                            <h1>Confira seu e-mail</h1>
+                            <h1>
+                                {veioDoAtalho
+                                    ? 'Validar cadastro'
+                                    : 'Confira seu e-mail'}
+                            </h1>
 
-                            <p>
-                                Digite o código de 6 dígitos enviado para:
-                            </p>
+                            {veioDoAtalho ? (
+                                <p>
+                                    Informe o e-mail cadastrado e o
+                                    código de 6 dígitos recebido.
+                                </p>
+                            ) : (
+                                <>
+                                    <p>
+                                        Digite o código de 6 dígitos enviado para:
+                                    </p>
 
-                            <strong className="email-destaque">
-                                {form.email}
-                            </strong>
+                                    <strong className="email-destaque">
+                                        {form.email}
+                                    </strong>
+                                </>
+                            )}
                         </header>
 
                         {mensagem && (
@@ -343,6 +385,24 @@ function CadastroMoradorValidacaoPage() {
                             className="formulario"
                             onSubmit={handleValidacao}
                         >
+                            {veioDoAtalho && (
+                                <div className="campo">
+                                    <label htmlFor="emailValidacao">
+                                        E-mail cadastrado
+                                    </label>
+
+                                    <input
+                                        id="emailValidacao"
+                                        name="email"
+                                        type="email"
+                                        placeholder="seuemail@exemplo.com"
+                                        value={form.email}
+                                        onChange={handleChange}
+                                        autoFocus
+                                    />
+                                </div>
+                            )}
+
                             <div className="campo">
                                 <label htmlFor="codigo">
                                     Código de validação
@@ -357,7 +417,7 @@ function CadastroMoradorValidacaoPage() {
                                     placeholder="000000"
                                     value={codigo}
                                     onChange={handleCodigo}
-                                    autoFocus
+                                    autoFocus={!veioDoAtalho}
                                 />
 
                                 <span className="ajuda-campo">
