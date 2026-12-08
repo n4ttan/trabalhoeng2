@@ -45,39 +45,52 @@ projetocondominio/
 
 ## Como rodar
 
-Pré-requisitos: Node.js e MySQL instalados.
+Pré-requisitos: Node.js e MySQL local. Configure `backend/.env` com as credenciais locais e mantenha esse arquivo fora do Git.
 
-1. **Banco de dados:** execute o `database/schema.sql` no MySQL (só na primeira vez). Quem já tem o banco criado precisa rodar apenas os comandos `ALTER TABLE` novos que ainda não aplicou, por exemplo:
-   `ALTER TABLE usuarios ADD COLUMN tentativas_validacao INT NOT NULL DEFAULT 0;`
-2. **Backend:**
+**Não execute `database/schema.sql` ou `database/2_schema.sql` para instalar ou atualizar um banco existente.** São scripts legados com `DROP DATABASE`. Atualizações de estrutura devem seguir o roteiro incremental em [`database/migrations/README.md`](database/migrations/README.md), após backup validado e autorização para o banco alvo.
 
-   ~~~
-   cd backend
-   npm install
-   cp .env.example .env      (no Windows: copy .env.example .env)
-   ~~~
+Para validar Encomendas sem tocar no banco configurado, restaure o backup verificado em um schema novo e isolado:
 
-   Preencha o `.env` (usuário e senha do MySQL e, para o envio de e-mail, `EMAIL_USER` e `BREVO_API_KEY`) e rode `node src/server.js`. O servidor sobe na porta 3000.
-3. **Frontend:**
+~~~powershell
+cd backend
+npm run test:encomendas:isolated
+~~~
 
-   ~~~
-   cd frontend
-   npm install
-   npm run dev
-   ~~~
+O comando cria um schema `morada_dev_encomendas_*`, aplica nele somente as migrations de base e Encomendas, semeia contas exclusivas de teste e deixa o schema disponível para inspeção. Exige MySQL local e permissão para criar schemas. Não execute o seed isolado apontando para produção.
 
-   Abra o endereço mostrado no terminal (geralmente http://localhost:5173).
+Para subir os serviços depois de configurar o banco e aplicar as estruturas autorizadas:
 
-O arquivo `.env` nunca deve ser enviado ao GitHub. Use o `.env.example` como modelo.
+~~~powershell
+cd backend
+npm install
+node src/server.js
+~~~
+
+Em outro terminal:
+
+~~~powershell
+cd frontend
+npm install
+npm run dev
+~~~
 
 ## Testes
 
-Os testes de unidade usam Jest e não acessam banco, rede nem e-mail (o repositório e o serviço de e-mail são substituídos por mocks):
+Os testes Jest incluem testes unitários com mocks e alguns testes legados que podem abrir conexão MySQL. Não rode a suíte completa com `DB_NAME` apontando para produção. Para a validação local do módulo:
 
-~~~
+~~~powershell
 cd backend
-npm test
+npm test -- --runInBand tests/incrementalMigrations.test.js tests/schemaDiagnostics.test.js tests/encomendaRepository.test.js tests/encomendaService.test.js tests/encomendaValidacao.test.js
+npm run test:encomendas:isolated
 ~~~
+
+O segundo comando cria e mantém um schema local novo a partir do backup; executa login/JWT, permissões e FKs. Ele não executa migrations no banco definido em `DB_NAME`.
+
+## Encomendas e Correspondências
+
+O backend fornece `GET /encomendas`, `GET /encomendas/moradores`, `GET /encomendas/:id`, `POST /encomendas` e `PATCH /encomendas/:id/retirada`. Síndicos são autorizados por `gestores_condominios` no backend e podem ter escopo de condomínio ou bloco. Moradores consultam e confirmam a retirada apenas das próprias encomendas; o nome registrado na confirmação vem do cadastro, não do corpo da requisição. `ADMIN` mantém acesso administrativo; `ADMIN_PLATAFORMA` não recebe permissão automática para este módulo.
+
+O esquema exige `condominios`, `blocos`, `usuarios.id_condominio`, `usuarios.id_bloco` e `gestores_condominios`. Blocos são validados em conjunto com o condomínio por FKs compostas. `usuarios.unidade` é texto; o projeto não mantém tabela própria de unidades. Consulte o [roteiro de migrations](database/migrations/README.md) antes de qualquer integração com banco existente.
 
 ## Cadastro de morador com validação de e-mail (KAN-22)
 

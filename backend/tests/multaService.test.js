@@ -1,4 +1,5 @@
 jest.mock('../src/repositories/multaRepository');
+jest.mock('../src/repositories/database', () => ({ query: jest.fn() }));
 
 const repo = require('../src/repositories/multaRepository');
 const service = require('../src/services/multaService');

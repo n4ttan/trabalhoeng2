@@ -9,9 +9,22 @@ jest.mock('express', () => {
 
     const express = jest.fn(() => app);
     express.json = jest.fn(() => 'json-middleware');
+    express.Router = jest.fn(() => ({
+        get: jest.fn(),
+        post: jest.fn(),
+        patch: jest.fn(),
+        delete: jest.fn(),
+        use: jest.fn()
+    }));
 
     return express;
 });
+
+jest.mock('../src/repositories/database', () => ({
+    connect: jest.fn((callback) => callback(null)),
+    query: jest.fn(),
+    promise: jest.fn(() => ({ query: jest.fn() }))
+}));
 
 jest.mock('http', () => ({
     createServer: jest.fn(() => ({

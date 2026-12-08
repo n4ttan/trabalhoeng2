@@ -131,6 +131,19 @@ export default function Navbar() {
             <span className="hamburguer-label">Menu</span>
           </button>
 
+          {logado && !aberto && (
+            <button
+              type="button"
+              className={`btn-encomendas-compacto ${isRotaAtiva('/encomendas') ? 'ativo' : ''}`}
+              onClick={() => handleNavegar('/encomendas')}
+              title="Correspondências e Encomendas"
+              aria-label="Abrir Correspondências e Encomendas"
+              aria-current={isRotaAtiva('/encomendas') ? 'page' : undefined}
+            >
+              <span aria-hidden="true">📦</span>
+            </button>
+          )}
+
           <div className="topbar-logo" onClick={() => handleNavegar('/condominios')}>
             <span className="logo-icon">🏢</span>
             <span className="logo-texto">Morada</span>
@@ -212,7 +225,9 @@ export default function Navbar() {
                           className={`dropdown-notif-item ${!n.lida ? 'nao-lida' : ''} ${ehCobranca ? 'item-cobranca' : ''}`}
                           onClick={() => {
                             setMenuNotifAberto(false);
-                            if (ehCobranca) {
+                            if (n.tipo === 'ENCOMENDA') {
+                              handleNavegar('/encomendas');
+                            } else if (ehCobranca) {
                               handleNavegar('/meus-boletos');
                             } else {
                               handleNavegar('/notificacoes');
@@ -332,6 +347,7 @@ export default function Navbar() {
           {/* Seção Geral */}
           <div className="sidebar-secao">
             <span className="sidebar-secao-titulo">GERAL</span>
+
             
             <button 
               type="button"
@@ -414,6 +430,15 @@ export default function Navbar() {
             >
               <span className="item-icon">🎉</span>
               <span>Salão de Festas</span>
+            </button>
+
+            <button
+              type="button"
+              className={`sidebar-item ${isRotaAtiva('/encomendas') ? 'ativo' : ''}`}
+              onClick={() => handleNavegar('/encomendas')}
+            >
+              <span className="item-icon">📦</span>
+              <span>Correspondências e Encomendas</span>
             </button>
 
             <button

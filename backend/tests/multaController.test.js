@@ -1,4 +1,5 @@
 jest.mock('../src/services/multaService');
+jest.mock('../src/repositories/database', () => ({ query: jest.fn() }));
 
 const service = require('../src/services/multaService');
 const controller = require('../src/controllers/multaController');

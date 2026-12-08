@@ -24,6 +24,7 @@ const manutencaoController = require('./controllers/manutencaoController');
 
 // IMPORTAÇÃO DAS ROTAS DE VEÍCULOS (Declarada apenas uma vez)
 const veiculoRoutes = require('./routes/veiculoRoutes');
+const registrarRotasEncomendas = require('./routes/encomendaRoutes');
 
 const {
     verificarToken,
@@ -86,6 +87,7 @@ app.use(express.json());
 // ======================== ROTAS EXTERNAS (VEÍCULOS) ========================
 app.use('/api/veiculos', veiculoRoutes);
 app.use('/veiculos', veiculoRoutes);
+registrarRotasEncomendas(app);
 
 // Autenticação
 app.post(

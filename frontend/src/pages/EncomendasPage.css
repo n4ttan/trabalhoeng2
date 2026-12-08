@@ -1,0 +1,33 @@
+.encomendas-page { min-height: calc(100vh - 64px); padding: 32px 20px 48px; background: #f4f6f9; color: #202938; }
+.encomendas-container { width: min(900px, 100%); margin: 0 auto; display: grid; gap: 18px; }
+.encomendas-header, .encomendas-lista-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.encomendas-header h1 { margin: 0 0 5px; font-size: clamp(24px, 4vw, 32px); }
+.encomendas-header p { margin: 0; color: #657084; }
+.encomendas-card { padding: 20px; border: 1px solid #e1e6ed; border-radius: 12px; background: #fff; }
+.encomendas-card h2 { margin: 0; font-size: 19px; }
+.encomendas-condominio, .encomendas-lista-topo label, .encomendas-form label { display: grid; gap: 6px; color: #4b5668; font-size: 13px; font-weight: 650; }
+.encomendas-condominio { min-width: 220px; }
+.encomendas-form { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.encomendas-form input, .encomendas-form select, .encomendas-condominio select, .encomendas-lista-topo select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #cfd6df; border-radius: 7px; background: #fff; color: #202938; font: inherit; }
+.encomendas-botao, .encomendas-botao-secundario { min-height: 40px; padding: 8px 14px; border: 0; border-radius: 7px; background: #2459b3; color: #fff; font-weight: 700; cursor: pointer; }
+.encomendas-botao:disabled, .encomendas-botao-secundario:disabled { opacity: .55; cursor: wait; }
+.encomendas-botao-secundario { min-height: 34px; padding: 6px 10px; white-space: nowrap; }
+.encomendas-mensagem { margin: 0; padding: 11px 14px; border-radius: 8px; }
+.encomendas-mensagem.sucesso { background: #e7f6ec; color: #17633a; }
+.encomendas-mensagem.erro { background: #fdeaea; color: #982b2b; }
+.encomendas-vazio { margin: 16px 0 0; color: #667085; }
+.encomendas-lista-topo { margin-bottom: 12px; }
+.encomendas-lista-topo label { min-width: 180px; }
+.encomendas-lista { margin: 0; padding: 0; list-style: none; }
+.encomenda-item { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-top: 1px solid #edf0f3; }
+.encomenda-dados { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.encomenda-dados strong { font-size: 15px; }
+.encomenda-dados span, .encomenda-dados small { color: #606b7b; font-size: 13px; }
+.encomendas-status { padding: 6px 9px; border-radius: 999px; background: #fff2dc; color: #855400; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.encomendas-status.retirada { background: #e3f4e9; color: #17633a; }
+@media (max-width: 650px) {
+  .encomendas-header, .encomendas-lista-topo { align-items: stretch; flex-direction: column; }
+  .encomendas-form { grid-template-columns: 1fr; }
+  .encomenda-item { align-items: flex-start; flex-direction: column; }
+  .encomendas-status { align-self: flex-start; }
+}

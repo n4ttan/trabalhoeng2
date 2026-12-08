@@ -1,4 +1,3 @@
-import React from 'react';
 import {
     BrowserRouter,
     Routes,
@@ -33,6 +32,7 @@ import RelatoriosPage from './pages/RelatoriosPage';
 import GerenciamentoPage from './pages/GerenciamentoPage';
 import OcorrenciasPage from './pages/OcorrenciasPage';
 import ManutencaoPage from './pages/ManutencaoPage';
+import EncomendasPage from './pages/EncomendasPage';
 
 function App() {
     return (
@@ -83,6 +83,7 @@ function App() {
 
                     {/* Visitantes (morador pré-autoriza; síndico opera a portaria) */}
                     <Route path="/visitantes" element={<RotaProtegida><VisitantesPage /></RotaProtegida>} />
+                    <Route path="/encomendas" element={<RotaProtegida perfis={['MORADOR', 'SINDICO', 'ADMIN']}><EncomendasPage /></RotaProtegida>} />
                     
                     {/* Manutenção no condomínio */}
                     <Route path="/manutencao" element={<RotaProtegida><ManutencaoPage /></RotaProtegida>} />

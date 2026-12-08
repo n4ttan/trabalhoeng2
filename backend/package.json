@@ -6,6 +6,7 @@
   "scripts": {
     "test": "jest",
     "test:cov": "jest --coverage --testPathIgnorePatterns integration",
+    "test:encomendas:isolated": "node scripts/testar_encomendas_isolado.js",
     "seed": "node scripts/criar_condominios_teste.js"
   },
   "keywords": [],
